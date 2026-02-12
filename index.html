@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>map-of-noises with Sounds</title>
+<style>
+  body {
+    margin: 0;
+    background: #f0f0f0;
+    font-family: sans-serif;
+  }
+
+  h2 {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  #map-container {
+    position: relative;
+    width: 1683.78px;
+    height: 1190px;
+    margin: 0 auto;
+  }
+
+  #map-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .area {
+    position: absolute;
+    cursor: pointer;
+    background: rgba(128,128,128,0.2);
+    transition: background 0.2s;
+  }
+
+  .area:hover {
+    background: rgba(128,128,128,0.3);
+  }
+</style>
+</head>
+<body>
+
+<h2>map-of-noises</h2>
+
+<div id="map-container">
+
+  <img id="map-image" src="map.svg" alt="Map">
+
+  <!-- Hover areas -->
+  <div class="area" id="paliatzis" style="left:895px; top:380px; width:75px; height:75px;"></div>
+  <div class="area" id="metro" style="left:885px; top:188px; width:75px; height:75px;"></div>
+  
+  <!-- Όλα τα υπόλοιπα με mpales προσαρμοσμένο -->
+  <div class="area" id="squezze" style="left:940px; top:590px; width:75px; height:75px;"></div>
+  <div class="area" id="kourasi" style="left:990px; top:670px; width:75px; height:75px;"></div>
+  <div class="area" id="kurios" style="left:630px; top:680px; width:75px; height:75px;"></div>
+  <div class="area" id="metallo" style="left:800px; top:620px; width:75px; height:75px;"></div>
+  <div class="area" id="50 200" style="left:945px; top:465px; width:75px; height:75px;"></div>
+  <div class="area" id="fasaria" style="left:490px; top:880px; width:75px; height:75px;"></div>
+  <div class="area" id="pikap" style="left:575px; top:775px; width:75px; height:75px;"></div>
+  <div class="area" id="80" style="left:520px; top:655px; width:75px; height:75px;"></div>
+  <div class="area" id="2euro" style="left:650px; top:420.5375px; width:75px; height:75px;"></div>
+  <div class="area" id="tragoudi" style="left:730px; top:470px; width:75px; height:75px;"></div>
+  <div class="area" id="mousiki" style="left:840px; top:275px; width:75px; height:75px;"></div>
+  <div class="area" id="1 eyro" style="left:690px; top:565px; width:75px; height:75px;"></div>
+  <div class="area" id="mper mper" style="left:860px; top:490px; width:75px; height:75px;"></div>
+
+</div>
+
+<audio id="audio-player"></audio>
+
+<script>
+const audioPlayer = document.getElementById('audio-player');
+
+document.querySelectorAll('.area').forEach(area => {
+  area.addEventListener('mouseenter', () => {
+    audioPlayer.src = "sounds/" + area.id + ".wav";
+    audioPlayer.currentTime = 0;
+    audioPlayer.play();
+  });
+});
+</script>
+
+</body>
+</html>
+
+
